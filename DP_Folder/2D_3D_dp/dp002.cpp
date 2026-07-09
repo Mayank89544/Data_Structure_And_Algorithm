@@ -1,0 +1,25 @@
+#include<bits/stdc++.h>
+using namespace std;
+
+int func(int i , int j , int m , int n , vector<vector<int>> &dp){
+    if(i == m-1 && j == n-1){
+        return 1;
+    }
+
+    if(i >= m || j >= n) return 0;
+
+    if(dp[i][j] != -1) return dp[i][j];
+
+    int right = func(i , j+1 , m , n , dp);
+    int down = func(i+1 , j , m , n , dp);
+
+    dp[i][j] = right + down;
+    return dp[i][j];
+}
+
+int main(){
+    int m , n;
+    cin>>m>>n;
+    vector<vector<int>> dp(m , vector<int>(n , -1));
+    cout<<func(0 , 0 ,m , n , dp);
+}
